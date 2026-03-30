@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Página Inicial";
+}
+
+<div class="text-center">
+    <h1 class="display-4">TechInclusão 2026</h1>
+    <p>O maior evento académico de TI com foco em acessibilidade e inovação.</p>
+</div>
+
+<hr />
+
+@if (ViewBag.Mensagem != null)
+{
+    <div style="background-color: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; text-align: center; font-weight: bold;">
+        @ViewBag.Mensagem
+    </div>
+}
+
+<div class="registration-section">
+    <h2>Garante a tua vaga</h2>
+    <p>Preenche os dados abaixo para participares no evento.</p>
+    
+    <form asp-controller="Home" asp-action="Inscrever" method="post">
+        <label for="Nome">Nome Completo:</label><br>
+        <input type="text" id="Nome" name="Nome" placeholder="Escreve o teu nome" style="width: 100%; max-width: 400px;" required><br><br>
+        
+        <label for="Email">E-mail Académico:</label><br>
+        <input type="email" id="Email" name="Email" placeholder="aluno@unip.br" style="width: 100%; max-width: 400px;" required><br><br>
+        
+        <button type="submit" style="padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Inscrever-me
+        </button>
+    </form>
+</div>
+
+<div class="live-event-container">
+    <div class="main-screen">
+        <h3>Palco Principal</h3>
+        <p>Transmissão do palestrante.</p>
+    </div>
+    
+    <div class="libras-screen">
+        <h3>Intérprete de Libras</h3>
+        <p>🔴 Câmara ao vivo</p>
+    </div>
+</div>
+
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
